@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Visites chez Lucie 🌸</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ===== EN-TÊTE ===== -->
+  <header class="site-header">
+    <div class="header-deco">🌸 💛 🌸</div>
+    <h1>Visites chez Lucie</h1>
+    <p class="subtitle">Réservez votre créneau de visite avec amour ♥</p>
+  </header>
+
+  <!-- ===== SÉLECTEUR DE DATE ===== -->
+  <section class="date-section">
+    <label for="date-picker">📅 Choisir une date :</label>
+    <input type="date" id="date-picker" />
+  </section>
+
+  <!-- ===== STATUT FIREBASE ===== -->
+  <div class="firebase-status">
+    <span class="firebase-dot" id="firebase-dot"></span>
+    <span id="firebase-label">Connexion en cours…</span>
+  </div>
+
+  <!-- ===== LÉGENDE ===== -->
+  <section class="legend">
+    <span class="legend-item"><span class="dot dot-free"></span> Disponible</span>
+    <span class="legend-item"><span class="dot dot-booked"></span> Réservé</span>
+    <span class="legend-item"><span class="dot dot-restricted"></span> Restreint ✨</span>
+  </section>
+
+  <!-- ===== GRILLE DES CRÉNEAUX ===== -->
+  <main>
+    <div class="planning-grid" id="planning-grid">
+      <!-- Les créneaux sont générés dynamiquement par script.js -->
+    </div>
+  </main>
+
+  <!-- ===== MODALE DE RÉSERVATION ===== -->
+  <div class="modal-overlay" id="modal-overlay">
+    <div class="modal">
+      <div class="modal-header">
+        <span class="modal-icon">🌷</span>
+        <h2 id="modal-title">Réserver ce créneau</h2>
+      </div>
+
+      <div class="modal-body">
+        <!-- Champ prénom -->
+        <label for="prenom-input">Votre prénom :</label>
+        <input
+          type="text"
+          id="prenom-input"
+          placeholder="Ex : Marie"
+          maxlength="30"
+          autocomplete="given-name"
+        />
+
+        <!-- Option tranquillité -->
+        <div class="option-tranquillite">
+          <label class="checkbox-label">
+            <input type="checkbox" id="tranquillite-check" />
+            <span class="checkbox-custom"></span>
+            <span class="option-text">
+              🕊️ <strong>Option Tranquillité</strong><br />
+              <small>Laisse 5 min de marge avant et après votre visite pour éviter les croisements.</small>
+            </span>
+          </label>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button class="btn btn-cancel" id="btn-cancel">✕ Annuler</button>
+        <button class="btn btn-confirm" id="btn-confirm">✓ Confirmer</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== TOAST DE CONFIRMATION ===== -->
+  <div class="toast" id="toast"></div>
+
+
+
+  <!-- ===== MODALE DE SUPPRESSION ===== -->
+  <div class="modal-overlay" id="delete-overlay">
+    <div class="modal">
+      <div class="modal-header">
+        <span class="modal-icon">🗑️</span>
+        <h2 id="delete-title">Annuler cette réservation ?</h2>
+      </div>
+      <div class="modal-body">
+        <p id="delete-info" style="font-size:0.95rem; color:var(--texte); line-height:1.6;"></p>
+        <label for="delete-prenom" style="font-weight:bold; font-size:0.95rem;">
+          Confirmez votre prénom pour annuler :
+        </label>
+        <input
+          type="text"
+          id="delete-prenom"
+          placeholder="Ex : Marie"
+          maxlength="30"
+          autocomplete="given-name"
+        />
+        <p style="font-size:0.8rem; color:#9e7060; font-style:italic;">
+          ⚠️ Seule la personne qui a réservé peut annuler.
+        </p>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-cancel" id="delete-cancel">✕ Garder</button>
+        <button class="btn btn-delete" id="delete-confirm">🗑️ Annuler ma visite</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Firebase SDK (version compat pour simplicité) -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
